@@ -87,3 +87,111 @@ async function fetchAllSearchResults(searchTerm: string, limitPerRequest: number
 // Example usage: Fetch all pages containing "JavaScript"
 // await fetchAllSearchResults('JavaScript', 20); // Fetch 20 results per request
 ```
+
+#### Configuring Global Client Parameters
+
+When initializing the `MediaWiki` client, you can provide global parameters that will be included in every API request by default. This is useful for setting a consistent `format`, debugging flags like `servedby`, or ensuring a specific `formatversion`.
+
+These options are passed to the `MediaWiki` constructor:
+
+```typescript
+export interface MediaWikiOptions {
+    /**
+     * The base URL of the MediaWiki API (e.g., "https://en.wikipedia.org/w/api.php").
+     * Required.
+     */
+    baseURL: string;
+    /**
+     * A string identifying the server responding to the request. (API parameter `servedby`)
+     */
+    servedby?: boolean | null;
+    /**
+     * Include the current timestamp in the response. (API parameter `curtimestamp`)
+     */
+    curtimestamp?: boolean | null;
+    /**
+     * Provide information about the response's language. (API parameter `responselanginfo`)
+     */
+    responselanginfo?: boolean | null;
+    /**
+     * Any request ID to be included in the response. (API parameter `requestid`)
+     */
+    requestid?: string | null;
+    /**
+     * The format of the output. Defaults to "json". (API parameter `format`)
+     */
+    format?: formatOutput | null; // Note: Currently, only "json" is supported by the SDK.
+    /**
+     * The version of the format to use. Defaults to 2. (API parameter `formatversion`)
+     */
+    formatversion?: formatVersion | null;
+    /**
+     * If set, replace non-ASCII characters with escape sequences. (API parameter `ascii`)
+     */
+    ascii?: boolean | null;
+    /**
+     * If set, encode response in UTF-8. (API parameter `utf8`)
+     */
+    utf8?: boolean | null;
+}
+```
+
+**Example:**
+
+```typescript
+import { MediaWiki } from 'mediawiki-sdk';
+
+// Initialize client with global debug parameters
+const debugWiki = new MediaWiki({
+  baseURL: 'https://en.wikipedia.org/w/api.php',
+  servedby: true,      // Include server name in all responses
+  curtimestamp: true,  // Include current timestamp in all responses
+  requestid: 'my-app-debug-id-123' // Custom request ID
+});
+
+async function makeDebugQuery() {
+  try {
+    const response = await debugWiki.client.query({
+      meta: ['siteinfo']
+    });
+    console.log('\n--- Global Parameters Example ---');
+    console.log('Served by:', response.servedby);
+    console.log('Current Timestamp:', response.curtimestamp);
+    console.log('Request ID:', response.requestid);
+    console.log('Format Version:', debugWiki.getParams().formatversion); // Accessing configured format version
+  } catch (error) {
+    console.error('Error with global parameters:', error);
+  }
+}
+// makeDebugQuery(); // Uncomment to run example
+```
+
+#### Accessing Internal Client State (Debugging)
+
+The `MediaWiki` client instance provides a few utility methods to inspect its internal state, which can be very helpful for debugging or understanding session management.
+
+*   `wiki.isAuthorized(): boolean`: Checks if the client has successfully logged in and is currently authorized. (See [Authentication & Editing](#authentication--editing) for an example).
+*   `wiki.getBaseURL(): string`: Returns the base URL configured for the API endpoint.
+*   `wiki.getParams(): Record<string, any>`: Returns a copy of the default parameters that are included in every API request.
+*   `wiki.getCookies(): Cookie[]`: Returns an array of `Cookie` objects currently stored in the internal cookie jar for the configured `baseURL`. This shows session cookies obtained during login.
+*   `wiki.getDebugInfo(): object`: Returns a comprehensive object containing the `baseURL`, `params`, `authorized` status, and `cookies` for quick debugging overview.
+
+**Example:**
+
+```typescript
+import { MediaWiki } from 'mediawiki-sdk';
+
+const debugClient = new MediaWiki({
+  baseURL: 'https://en.wikipedia.org/w/api.php'
+});
+
+console.log('\n--- Internal Client State (Debugging) ---');
+console.log('Base URL:', debugClient.getBaseURL());
+console.log('Default Params:', debugClient.getParams());
+console.log('Is initially authorized:', debugClient.isAuthorized());
+
+// Simulate login to see cookie changes
+// await debugClient.login('YourBotUsername@YourBotPasswordName', 'your_bot_password_here'); // Uncomment after login
+// console.log('Cookies after (simulated) login:', debugClient.getCookies());
+// console.log('Full Debug Info:', debugClient.getDebugInfo());
+```
