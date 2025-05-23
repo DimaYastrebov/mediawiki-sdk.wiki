@@ -24,11 +24,11 @@ This wiki provides comprehensive documentation for using the [mediawiki-sdk](htt
 
 ## 📚 Where to Start?
 
-* **[Installation](https://github.com/YOUR_USERNAME/mediawiki-sdk/wiki/Installation)** - Set up via npm or CDN.
-* **[Quick Start](https://github.com/YOUR_USERNAME/mediawiki-sdk/wiki/Quick-Start)** - Basic usage examples.
-* **[API Reference](https://github.com/YOUR_USERNAME/mediawiki-sdk/wiki/API-Reference)** - Detailed method breakdowns.
-* **[Advanced Usage](https://github.com/YOUR_USERNAME/mediawiki-sdk/wiki/Advanced-Usage)** - Authentication, editing, batching, etc.
-* **[FAQ & Tips](https://github.com/YOUR_USERNAME/mediawiki-sdk/wiki/FAQ-&-Tips)** - Common gotchas and performance notes.
+* **[Installation](https://github.com/DimaYastrebov/mediawiki-sdk/wiki/Installation)** - Set up via npm or CDN.
+* **[Quick Start](https://github.com/DimaYastrebov/mediawiki-sdk/wiki/Quick-Start)** - Basic usage examples.
+* **[API Reference](https://github.com/DimaYastrebov/mediawiki-sdk/wiki/API-Reference)** - Detailed method breakdowns.
+* **[Advanced Usage](https://github.com/DimaYastrebov/mediawiki-sdk/wiki/Advanced-Usage)** - Authentication, editing, batching, etc.
+* **[FAQ & Tips](https://github.com/DimaYastrebov/mediawiki-sdk/wiki/FAQ-&-Tips)** - Common gotchas and performance notes.
 
 ## 💡 Examples
 
